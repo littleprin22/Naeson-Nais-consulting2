@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>내손초 NEIS Premium 포털</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;700;900&display=swap');
+        body { font-family: 'Pretendard', sans-serif; background-color: #f8fafc; }
+        /* image_e11f1c.png 스타일의 부드러운 그림자 */
+        .card-shadow { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.04), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+        
+        // --- 선생님이 주신 기능을 웹 환경에 맞게 자동 변환 ---
+        function App() {
+            // [기능 1] 실시간 상태 관리 (선생님이 주신 초기 리스트)
+            const [teachers, setTeachers] = useState([
+                { id: 1, name: '맹관영', class: '1-1', status: '완료', link: '#' },
+                { id: 2, name: '윤무현', class: '1-2', status: '대기', link: '' },
+                { id: 3, name: '신선희', class: '2-1', status: '완료', link: '#' },
+                { id: 4, name: '윤정민', class: '2-2', status: '완료', link: '#' },
+                { id: 5, name: '김상곤', class: '3-1', status: '대기', link: '' },
+                { id: 6, name: '왕혜선', class: '3-2', status: '완료', link: '#' },
+                { id: 7, name: '이효진', class: '4-1', status: '대기', link: '' },
+                { id: 8, name: '이채은', class: '4-2', status: '완료', link: '#' },
+                { id: 9, name: '한정윤', class: '5-1', status: '대기', link: '' },
+                { id: 10, name: '김현욱', class: '5-2', status: '대기', link: '' },
+                { id: 11, name: '이경민', class: '6-1', status: '완료', link: '#' },
+                { id: 12, name: '정지영', class: '6-2', status: '완료', link: '#' }
+            ]);
+
+            // [기능 2] 폭죽 효과 함수
+            const fireConfetti = () => {
+                confetti({
+                    particleCount: 150,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#6366f1', '#a855f7', '#ec4899']
+                });
+            };
+
+            const completedCount = teachers.filter(t => t.status === '완료').length;
+            const progressPercent = Math.round((completedCount / 12) * 100);
+
+            return (
+                <div className="min-h-screen pb-20">
+                    {/* 상단 네비게이션 */}
+                    <nav className="bg-white/80 backdrop-blur-md sticky top-0 z-50 p-4 border-b border-slate-100">
+                        <div className="max-w-6xl mx-auto flex justify-between items-center">
+                            <span className="font-black italic text-indigo-600">NEIS PREMIUM</span>
+                            <button className="bg-slate-900 text-white px-4 py-2 rounded-xl text-xs font-bold shadow-lg">관리자 로그인</button>
+                        </div>
+                    </nav>
+
+                    {/* 히어로 섹션 (image_e11f1c.png 스타일) */}
+                    <div className="max-w-6xl mx-auto px-6 pt-10">
+                        <div className="bg-white rounded-[3.5rem] p-10 md:p-16 flex flex-col md:flex-row justify-between items-center shadow-sm border border-white">
+                            <div className="text-center md:text-left">
+                                <h2 className="text-4xl font-black text-slate-800 leading-tight">내일을 여는 행복 <br/><span className="text-indigo-600">내손초등학교</span></h2>
+                                <p className="text-slate-400 mt-3 font-bold">2025학년도 생활기록부 점검표 제출 현황입니다.</p>
+                            </div>
+                            
+                            {/* 진행률 카드 (image_e11f1c.png 스타일) */}
+                            <div className="bg-slate-900 rounded-[2.5rem] p-8 text-white w-full md:w-80 shadow-2xl mt-8 md:mt-0 relative overflow-hidden group" onClick={fireConfetti}>
+                                <div className="flex justify-between items-end mb-4">
+                                    <span className="text-4xl font-black">{completedCount} <small className="text-slate-500 text-lg">/ 12</small></span>
+                                    <span className="text-indigo-400 font-black text-2xl">{progressPercent}%</span>
+                                </div>
+                                <div className="w-full bg-white/10 h-3 rounded-full overflow-hidden">
+                                    <div className="bg-indigo-500 h-full transition-all duration-1000" style={{width: `${progressPercent}%`}}></div>
+                                </div>
+                                <p className="text-[10px] text-slate-500 mt-4 text-center font-bold tracking-widest uppercase">Naeson Smart System</p>
+                            </div>
+                        </div>
+
+                        {/* 제출 목록 카드 그리드 */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+                            {teachers.map(t => (
+                                <div key={t.id} className="bg-white rounded-[2.5rem] p-8 border border-slate-50 card-shadow flex flex-col items-center text-center transition-all hover:-translate-y-2">
+                                    <div className="w-full flex justify-between items-center mb-8">
+                                        <span className={`text-[10px] font-black px-4 py-1.5 rounded-full ${t.status === '완료' ? 'bg-indigo-600 text-white' : 'bg-rose-500 text-white'}`}>{t.class}</span>
+                                        <span className="text-slate-300 text-[10px] font-bold uppercase tracking-widest">{t.status}</span>
+                                    </div>
+                                    <h3 className="text-2xl font-black text-slate-800 mb-10">{t.name} <span className="text-slate-300 text-lg">선생님</span></h3>
+                                    <button 
+                                        onClick={() => t.status === '완료' && fireConfetti()}
+                                        className={`w-full py-4 rounded-2xl font-black text-sm transition-all shadow-sm ${t.status === '완료' ? 'bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white' : 'bg-slate-50 text-slate-200 cursor-not-allowed'}`}
+                                    >
+                                        {t.status === '완료' ? '점검표 확인' : '제출 대기 중'}
+                                    </button>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
